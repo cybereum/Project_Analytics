@@ -122,3 +122,94 @@ def export_hashes(
             f.write(f"hash-{uid} {name} {hash_val}\n")
 
     return output_path
+
+
+# --- ML / RCF / Dataset export functions ---
+
+
+def export_ml_results(
+    results_summary: dict[str, Any],
+    config: ProjectConfig,
+) -> str:
+    """Export ML model results summary to JSON.
+
+    Returns the output file path.
+    """
+    import os
+
+    config.ensure_output_dir()
+    output_path = os.path.join(config.output_dir, "ml_results.json")
+
+    with open(output_path, "w") as f:
+        json.dump(results_summary, f, indent=2)
+
+    return output_path
+
+
+def export_rcf_results(
+    rcf_summary: dict[str, Any],
+    config: ProjectConfig,
+) -> str:
+    """Export RCF results summary to JSON.
+
+    Returns the output file path.
+    """
+    import os
+
+    config.ensure_output_dir()
+    output_path = os.path.join(config.output_dir, "rcf_results.json")
+
+    with open(output_path, "w") as f:
+        json.dump(rcf_summary, f, indent=2)
+
+    return output_path
+
+
+def export_distribution_fits(
+    comparison_table: pd.DataFrame,
+    config: ProjectConfig,
+) -> str:
+    """Export distribution fitting comparison table to CSV.
+
+    Returns the output file path.
+    """
+    import os
+
+    config.ensure_output_dir()
+    output_path = os.path.join(config.output_dir, "distribution_fits.csv")
+    comparison_table.to_csv(output_path, index=False)
+    return output_path
+
+
+def export_sector_dataset(
+    df: pd.DataFrame,
+    sector_name: str,
+    config: ProjectConfig,
+) -> str:
+    """Export a sector dataset to CSV.
+
+    Returns the output file path.
+    """
+    import os
+
+    datasets_dir = config.datasets_dir
+    os.makedirs(datasets_dir, exist_ok=True)
+    output_path = os.path.join(datasets_dir, f"{sector_name}.csv")
+    df.to_csv(output_path, index=False)
+    return output_path
+
+
+def export_model_comparison(
+    comparison_df: pd.DataFrame,
+    config: ProjectConfig,
+) -> str:
+    """Export ML architecture comparison table to CSV.
+
+    Returns the output file path.
+    """
+    import os
+
+    config.ensure_output_dir()
+    output_path = os.path.join(config.output_dir, "model_comparison.csv")
+    comparison_df.to_csv(output_path, index=False)
+    return output_path
